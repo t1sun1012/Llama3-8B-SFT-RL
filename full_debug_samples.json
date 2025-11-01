@@ -1,0 +1,658 @@
+[
+  {
+    "task_id": "HumanEval/0",
+    "completion": "    for i in range(len(numbers)):\n        for j in range(i+1, len(numbers)):\n            if abs(numbers[i] - numbers[j]) < threshold:\n                return True\n    return False\n"
+  },
+  {
+    "task_id": "HumanEval/1",
+    "completion": "    from typing import List\n    stack = []\n    groups = []\n    for ch in paren_string:\n        if ch == '(':\n            stack.append(ch)\n        elif ch == ')':\n            if stack:\n                stack.pop()\n                if not stack:\n                    groups.append('(' + paren_string[:i+1] + ')')\n            else:\n                raise ValueError(\"Unbalanced parentheses\")\n        i += 1\n    if stack:\n        raise ValueError(\"Unbalanced parentheses\")\n    return groups\n"
+  },
+  {
+    "task_id": "HumanEval/2",
+    "completion": "    return abs(number - int(number))\n"
+  },
+  {
+    "task_id": "HumanEval/3",
+    "completion": "    balance = 0\n    for x in operations:\n        balance += x\n        if balance < 0:\n            return True\n    return False\n"
+  },
+  {
+    "task_id": "HumanEval/4",
+    "completion": "    from statistics import mean\n    if not numbers:\n        return 0\n    m = mean(numbers)\n    return sum(abs(x - m) for x in numbers) / len(numbers)\n"
+  },
+  {
+    "task_id": "HumanEval/5",
+    "completion": "    res = []\n    for x in numbers:\n        res.append(x)\n        res.append(delimeter)\n    return res[:-1]\n"
+  },
+  {
+    "task_id": "HumanEval/6",
+    "completion": "    res = []\n    depth = 0\n    for ch in s:\n        if ch == '(':\n            depth += 1\n        elif ch == ')':\n            depth -= 1\n        res.append(depth)\n    return res\n"
+  },
+  {
+    "task_id": "HumanEval/7",
+    "completion": "    return [s for s in strings if substring in s]\n"
+  },
+  {
+    "task_id": "HumanEval/8",
+    "completion": "    total = 0\n    prod = 1\n    for x in numbers:\n        total += x\n        prod *= x\n    return total, prod\n"
+  },
+  {
+    "task_id": "HumanEval/9",
+    "completion": "    res = []\n    max_so_far = float('-inf')\n    for x in numbers:\n        if x > max_so_far:\n            max_so_far = x\n        res.append(max_so_far)\n    return res\n"
+  },
+  {
+    "task_id": "HumanEval/10",
+    "completion": "    if not s:\n        return \"\"\n    for i in range(len(s), -1, -1):\n        if s[:i] == s[:i][::-1]:\n            return s + s[:i][::-1]\n    return s + \"#\" + s[::-1]\n"
+  },
+  {
+    "task_id": "HumanEval/11",
+    "completion": "    return \"\".join(bin(int(x) ^ int(y))[2:] for x, y in zip(a, b))\n"
+  },
+  {
+    "task_id": "HumanEval/12",
+    "completion": "    if not strings:\n        return None\n    max_len = max(len(s) for s in strings)\n    cands = [s for s in strings if len(s) == max_len]\n    return cands[0]\n"
+  },
+  {
+    "task_id": "HumanEval/13",
+    "completion": "    if b == 0:\n        return abs(a)\n    else:\n        return greatest_common_divisor(b, a % b)\n"
+  },
+  {
+    "task_id": "HumanEval/14",
+    "completion": "    res = []\n    for i in range(len(s)+1):\n        res.append(s[:i])\n    return res\n"
+  },
+  {
+    "task_id": "HumanEval/15",
+    "completion": "    return''.join(map(str, range(n + 1))\n"
+  },
+  {
+    "task_id": "HumanEval/16",
+    "completion": "    return len(set(s.lower()) for s in (string,))\n"
+  },
+  {
+    "task_id": "HumanEval/17",
+    "completion": "    beats = []\n    for ch in music_string:\n        if ch == 'o':\n            beats.append(4)\n        elif ch == 'o|':\n            beats.append(2)\n        elif ch == '.|':\n            beats.append(1)\n    return beats\n"
+  },
+  {
+    "task_id": "HumanEval/18",
+    "completion": "    return string.count(substring)\n"
+  },
+  {
+    "task_id": "HumanEval/19",
+    "completion": "    words = sorted(numbers.split())\n    return''.join(words)\n"
+  },
+  {
+    "task_id": "HumanEval/20",
+    "completion": "    from collections import Counter\n    cnt = Counter(numbers)\n    best_diff = float('inf')\n    best_pair = None\n    for x in cnt:\n        count = cnt[x]\n        if count > 1:\n            for y in [n for n in cnt if n!= x]:\n                diff = (x - y) ** 2\n                if diff < best_diff:\n                    best_diff = diff\n                    best_pair = (x, y)\n    return sorted(best_pair)\n"
+  },
+  {
+    "task_id": "HumanEval/21",
+    "completion": "    from typing import List\n    min_val, max_val = min(numbers), max(numbers)\n    return [(x - min_val) / (max_val - min_val) for x in numbers]\n"
+  },
+  {
+    "task_id": "HumanEval/22",
+    "completion": "    return [x for x in values if isinstance(x, int)]\n"
+  },
+  {
+    "task_id": "HumanEval/23",
+    "completion": "    return len(string)\n"
+  },
+  {
+    "task_id": "HumanEval/24",
+    "completion": "    if n < 0:\n        n = -n\n    for i in range(n//2, 0, -1):\n        if n % i == 0:\n            return i\n    return 1\n"
+  },
+  {
+    "task_id": "HumanEval/25",
+    "completion": "    if n < 2:\n        return []\n    factors = []\n    div = 2\n    while n > 1:\n        while n % div == 0:\n            n //= div\n            factors.append(div)\n        div += 1\n    return factors\n"
+  },
+  {
+    "task_id": "HumanEval/26",
+    "completion": "    seen = set()\n    res = []\n    for x in numbers:\n        if x not in seen:\n            res.append(x)\n            seen.add(x)\n    return res\n"
+  },
+  {
+    "task_id": "HumanEval/27",
+    "completion": "    return \"\".join(c.upper() if c.islower() else c.lower() for c in string)\n"
+  },
+  {
+    "task_id": "HumanEval/28",
+    "completion": "    return \"\".join(strings)\n"
+  },
+  {
+    "task_id": "HumanEval/29",
+    "completion": "    return [s for s in strings if s.startswith(prefix)]\n"
+  },
+  {
+    "task_id": "HumanEval/30",
+    "completion": "    return [x for x in l if x > 0]\n"
+  },
+  {
+    "task_id": "HumanEval/31",
+    "completion": "    if n <= 1:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    sqrt_n = int(n**0.5) + 1\n    for i in range(3, sqrt_n, 2):\n        if n % i == 0:\n            return False\n    return True\n"
+  },
+  {
+    "task_id": "HumanEval/32",
+    "completion": "    from scipy.optimize import newton\n    def find_zero(xs):\n        if len(xs) % 2!= 0:\n            raise ValueError(\"xs must have even number of coefficients\")\n        return newton(poly, 1, args=(xs,))\n"
+  },
+  {
+    "task_id": "HumanEval/33",
+    "completion": "    return [x if i % 3!= 0 else sorted([x for x in l if x % 3 == 0])[0] for i, x in enumerate(l)]\n"
+  },
+  {
+    "task_id": "HumanEval/34",
+    "completion": "    return sorted(set(l))\n"
+  },
+  {
+    "task_id": "HumanEval/35",
+    "completion": "    return max(l)\n"
+  },
+  {
+    "task_id": "HumanEval/36",
+    "completion": "    count = 0\n    for i in range(n):\n        if i % 11 == 0 or i % 13 == 0:\n            count += str(abs(i)).count('7')\n    return count\n"
+  },
+  {
+    "task_id": "HumanEval/37",
+    "completion": "    return [x if i % 2 == 0 else y for i, (x, y) in enumerate(sorted([x for i, x in enumerate(l) if i % 2 == 0]))\n"
+  },
+  {
+    "task_id": "HumanEval/38",
+    "completion": "    groups = [s[i:i+3] for i in range(0, len(s), 3)]\n    decoded = []\n    for group in groups:\n        if len(group) == 3:\n            decoded.append(chr(ord(group[0]) + (ord(group[2]) - ord(group[1])))\n        else:\n            decoded.extend(group)\n    return \"\".join(decoded)\n"
+  },
+  {
+    "task_id": "HumanEval/39",
+    "completion": "    if n < 1:\n        raise ValueError(\"n must be a positive integer\")\n    a, b = 2, 3\n    for _ in range(n-1):\n        a, b = b, a+b\n    if b < 2:\n        return a\n    while not is_prime(b):\n        a, b = b, a+b\n    return b\n    def is_prime(x):\n        if x < 2:\n            return False\n        for i in range(2, int(x**0.5) + 1):\n            if x % i == 0:\n                return False\n        return True\n"
+  },
+  {
+    "task_id": "HumanEval/40",
+    "completion": "    n = len(l)\n    if n < 3:\n        return False\n    s = set()\n    for x in l:\n        if x in s:\n            return True\n        s.add(-x)\n    return False\n"
+  },
+  {
+    "task_id": "HumanEval/41",
+    "completion": "    from math import comb\n    return comb(2*n, n)\n"
+  },
+  {
+    "task_id": "HumanEval/42",
+    "completion": "    return [x + 1 for x in l]\n"
+  },
+  {
+    "task_id": "HumanEval/43",
+    "completion": "    seen = set()\n    for x in l:\n        if -x in seen:\n            return True\n        seen.add(x)\n    return False\n"
+  },
+  {
+    "task_id": "HumanEval/44",
+    "completion": "    if base < 2 or base > 10:\n        raise ValueError(\"base out of range\")\n    convert_str = \"0123456789ABCDEF\"\n    if x < 0:\n        sign = \"-\"\n        x = -x\n    else:\n        sign = \"\"\n    res = []\n    while x:\n        x, rem = divmod(x, base)\n        res.append(str(convert_str[rem]))\n    return sign + \"\".join(reversed(res))\n"
+  },
+  {
+    "task_id": "HumanEval/45",
+    "completion": "    return 0.5 * a * h\n"
+  },
+  {
+    "task_id": "HumanEval/46",
+    "completion": "    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 0\n    if n == 2:\n        return 2\n    a, b, c, d = 0, 0, 2, 0\n    for _ in range(4, n+1):\n        a, b, c, d = b, c, d, a+b+c\n    return d\n"
+  },
+  {
+    "task_id": "HumanEval/47",
+    "completion": "    from statistics import median\n    return float(median(l))\n"
+  },
+  {
+    "task_id": "HumanEval/48",
+    "completion": "    return text == text[::-1]\n"
+  },
+  {
+    "task_id": "HumanEval/49",
+    "completion": "    return pow(2, n, p)\n"
+  },
+  {
+    "task_id": "HumanEval/50",
+    "completion": "    return \"\".join([chr(((ord(ch) - 5 - ord(\"a\")) % 26) + ord(\"a\")) for ch in s])\n"
+  },
+  {
+    "task_id": "HumanEval/51",
+    "completion": "    return \"\".join(char for char in text if char.lower() not in \"aeiou\")\n"
+  },
+  {
+    "task_id": "HumanEval/52",
+    "completion": "    all(x < t for x in l)\n"
+  },
+  {
+    "task_id": "HumanEval/53",
+    "completion": "    return x + y\n"
+  },
+  {
+    "task_id": "HumanEval/54",
+    "completion": "    return sorted(s0) == sorted(s1)\n"
+  },
+  {
+    "task_id": "HumanEval/55",
+    "completion": "    if n < 1:\n        raise ValueError(\"n must be a positive integer\")\n    if n == 1:\n        return 1\n    a, b = 1, 1\n    for _ in range(2, n):\n        a, b = b, a + b\n    return b\n"
+  },
+  {
+    "task_id": "HumanEval/56",
+    "completion": "    count = 0\n    for ch in brackets:\n        if ch == \"<\":\n            count += 1\n        elif ch == \">\":\n            count -= 1\n            if count < 0:\n                return False\n    return count == 0\n"
+  },
+  {
+    "task_id": "HumanEval/57",
+    "completion": "    return l == sorted(l) or l == sorted(l, reverse=True)\n"
+  },
+  {
+    "task_id": "HumanEval/58",
+    "completion": "    set1 = set(l1)\n    set2 = set(l2)\n    return sorted(list(set1 & set2))\n"
+  },
+  {
+    "task_id": "HumanEval/59",
+    "completion": "        if x < 2:\n            return False\n        for i in range(2, int(x**0.5) + 1):\n            if x % i == 0:\n                return False\n        return True\n    for i in range(2, n):\n        if n % i == 0 and _is_prime(i):\n            return i\n    return 1\n"
+  },
+  {
+    "task_id": "HumanEval/60",
+    "completion": "    total = 0\n    for x in range(1, n + 1):\n        total += x\n    return total\n"
+  },
+  {
+    "task_id": "HumanEval/61",
+    "completion": "    stack = []\n    for ch in brackets:\n        if ch == \"(\":\n            stack.append(\"(\")\n        elif stack and stack.pop() == \"(\":\n            pass\n        else:\n            return False\n    return not stack\n"
+  },
+  {
+    "task_id": "HumanEval/62",
+    "completion": "    if not xs:\n        return []\n    return [x * i for i, x in enumerate(xs[1:], 1)]\n"
+  },
+  {
+    "task_id": "HumanEval/63",
+    "completion": "    if n <= 1:\n        return 0\n    if n == 2:\n        return 1\n    a, b, c = 0, 0, 1\n    for _ in range(3, n+1):\n        a, b, c = b, c, a+b+c\n    return c\n"
+  },
+  {
+    "task_id": "HumanEval/64",
+    "completion": "    count = 0\n    for ch in s:\n        if ch.lower() in 'aeiou':\n            count += 1\n    return count\n"
+  },
+  {
+    "task_id": "HumanEval/65",
+    "completion": "    s = str(x)\n    n = len(s)\n    if n == 0:\n        return \"0\"\n    shift %= n\n    return s[shift:] + s[:shift]\n"
+  },
+  {
+    "task_id": "HumanEval/66",
+    "completion": "    total = 0\n    for ch in s:\n        if ch.isupper():\n            total += ord(ch)\n    return total\n"
+  },
+  {
+    "task_id": "HumanEval/67",
+    "completion": "    total, apples, oranges = 0, 0, 0\n    for x in s.split():\n        if x.isdigit():\n            total = int(x)\n        elif x.startswith(\"apples\"):\n            apples = int(s.split(\"apples\")[1].split(\" and\")[0])\n        elif x.startswith(\"oranges\"):\n            oranges = int(s.split(\"oranges\")[1].split(\" and\")[0])\n    return total - apples - oranges\n"
+  },
+  {
+    "task_id": "HumanEval/68",
+    "completion": "    if not arr:\n        return []\n    min_even = float('inf')\n    min_idx = -1\n    for i, x in enumerate(arr):\n        if x % 2 == 0 and x < min_even:\n            min_even = x\n            min_idx = i\n    return [min_even, min_idx]\n"
+  },
+  {
+    "task_id": "HumanEval/69",
+    "completion": "    from collections import Counter\n    cnt = Counter(lst)\n    best = -1\n    for x in sorted(set(lst)):\n        if x > 0 and cnt[x] >= x:\n            best = x\n    return best\n"
+  },
+  {
+    "task_id": "HumanEval/70",
+    "completion": "    from sorted import sorted\n    def strange_sort_list(lst):\n        if not lst:\n            return []\n        s = sorted(lst)\n        res = []\n        while s:\n            res.append(s.pop(0))\n            if s:\n                res.append(s.pop())\n        return res\n"
+  },
+  {
+    "task_id": "HumanEval/71",
+    "completion": "    s = (a + b + c) / 2\n    if s > a and s > b and s > c:\n        area = (s*(s-a)*(s-b)*(s-c)) ** 0.5\n        return round(area, 2)\n    else:\n        return -1\n"
+  },
+  {
+    "task_id": "HumanEval/72",
+    "completion": "    return all(x==y for x,y in zip(q,q[:-1])) and sum(q) <= w\n"
+  },
+  {
+    "task_id": "HumanEval/73",
+    "completion": "    from collections import Counter\n    cnt = Counter(arr)\n    odd = 0\n    res = 0\n    for x in cnt.values():\n        res += x // 2\n        if x % 2 == 1:\n            odd += 1\n    return res + odd\n"
+  },
+  {
+    "task_id": "HumanEval/74",
+    "completion": "    total = 0\n    for s in lst1:\n        total += len(s)\n    min_total = total\n    res = lst1\n    for s in lst2:\n        total = total + len(s)\n        if total < min_total:\n            min_total = total\n            res = lst2\n        total -= len(s)\n    return res\n"
+  },
+  {
+    "task_id": "HumanEval/75",
+    "completion": "        if n < 2:\n            return False\n        for x in range(2, int(n**0.5) + 1):\n            if n % x == 0:\n                return False\n        return True\n    def is_multiply_prime(a):\n        if a < 1:\n            return False\n        factors = []\n        for p in range(2, a + 1):\n            if is_prime(p) and a % p == 0:\n                factors.append(p)\n                if len(factors) == 3:\n                    return True\n        return False\n"
+  },
+  {
+    "task_id": "HumanEval/76",
+    "completion": "    if n <= 0:\n        return False\n    return x == n ** int(round(math.log(x, n)))\n"
+  },
+  {
+    "task_id": "HumanEval/77",
+    "completion": "    s = round(a ** (1.0/3.0))\n    return s*s*s == a\n"
+  },
+  {
+    "task_id": "HumanEval/78",
+    "completion": "        if n < 2:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n    count = 0\n    for ch in num:\n        if ch in \"237BD\":\n            count += 1\n    return count\n"
+  },
+  {
+    "task_id": "HumanEval/79",
+    "completion": "    return \"db\" + bin(decimal)[2:] + \"db\"\n"
+  },
+  {
+    "task_id": "HumanEval/80",
+    "completion": "    if len(s) < 3:\n        return False\n    for i in range(len(s)-2):\n        if s[i] == s[i+1] or s[i] == s[i+2] or s[i+1] == s[i+2]:\n            return False\n    return True\n"
+  },
+  {
+    "task_id": "HumanEval/81",
+    "completion": "    if not isinstance(grades, list):\n        raise TypeError(\"grades must be a list\")\n    grades = [float(g) for g in grades]\n    res = []\n    for g in grades:\n        if g >= 4.0:\n            res.append('A+')\n        elif g >= 3.7:\n            res.append('A')\n        elif g >= 3.3:\n            res.append('A-')\n        elif g >= 3.0:\n            res.append('B+')\n        elif g >= 2.7:\n            res.append('B')\n        elif g >= 2.3:\n            res.append('B-')\n        elif g >= 2.0:\n            res.append('C+')\n        elif g >= 1.7:\n            res.append('C')\n        elif g >= 1.3:\n            res.append('C-')\n        elif g >= 1.0:\n            res.append('D+')\n        elif g >= 0.7:\n            res.append('D')\n        else:\n            res.append('F')\n    return res\n"
+  },
+  {
+    "task_id": "HumanEval/82",
+    "completion": "        if n < 2:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n    return is_prime(len(input))\n"
+  },
+  {
+    "task_id": "HumanEval/83",
+    "completion": "    if n == 1:\n        return 10\n    total = 0\n    for i in range(10**(n-1), 10**n):\n        if str(i).startswith('1') or str(i).endswith('1'):\n            total += 1\n    return total\n"
+  },
+  {
+    "task_id": "HumanEval/84",
+    "completion": "    total = 0\n    for ch in bin(N)[2:]:\n        total += ord(ch) - 48\n    return bin(total)[2:]\n"
+  },
+  {
+    "task_id": "HumanEval/85",
+    "completion": "    total = 0\n    for i in range(1, len(lst)):\n        if lst[i] % 2 == 0:\n            total += lst[i]\n    return total\n"
+  },
+  {
+    "task_id": "HumanEval/86",
+    "completion": "    words = s.split()\n    return''.join(''.join(sorted(w)) for w in words)\n"
+  },
+  {
+    "task_id": "HumanEval/87",
+    "completion": "    res = []\n    for i, row in enumerate(lst):\n        if x in row:\n            res.append((i, row.index(x)))\n    res.sort()\n    res.sort(key=lambda x: (x[0], -x[1]))\n    return res\n"
+  },
+  {
+    "task_id": "HumanEval/88",
+    "completion": "    arr = sorted(array)\n    if sum(array[0], array[-1]) % 2 == 0:\n        return arr[::-1]\n    return arr\n"
+  },
+  {
+    "task_id": "HumanEval/89",
+    "completion": "    from string import ascii_lowercase\n    shift = 2 * 2\n    enc = \"\"\n    for ch in s:\n        if ch in ascii_lowercase:\n            idx = ord(ch) - ord('a')\n            idx = (idx + shift) % 26\n            enc += chr(idx + ord('a'))\n        else:\n            enc += ch\n    return enc\n"
+  },
+  {
+    "task_id": "HumanEval/90",
+    "completion": "    if not lst:\n        return None\n    s = sorted(set(lst))\n    if len(s) < 2:\n        return None\n    return s[1]\n"
+  },
+  {
+    "task_id": "HumanEval/91",
+    "completion": "    sentences = S.split('[^.!?]+')\n    return sum(1 for s in sentences if s.strip() and s.startswith(\"I\"))\n"
+  },
+  {
+    "task_id": "HumanEval/92",
+    "completion": "    return (isinstance(x, int) and isinstance(y, int) and isinstance(z, int) and (x == y + z or x == z + y or y == x + z))\n"
+  },
+  {
+    "task_id": "HumanEval/93",
+    "completion": "    table = str.maketrans(\"aeiouAEIOU\", \"eoaoUeo\")\n    return message.translate(table).swapcase()\n"
+  },
+  {
+    "task_id": "HumanEval/94",
+    "completion": "    from math import sqrt\n    def is_prime(n):\n        if n < 2:\n            return False\n        for i in range(2, int(sqrt(n)) + 1):\n            if n % i == 0:\n                return False\n        return True\n    max_val = max(x for x in lst if x > 0 and is_prime(x))\n    if max_val == 0:\n        return 0\n    return sum(int(d) for d in str(abs(max_val)))\n"
+  },
+  {
+    "task_id": "HumanEval/95",
+    "completion": "    return not (not d and True) and (all(isinstance(k, str) and k.islower() for k in d) or all(isinstance(k, str) and k.isupper() for k in d))\n"
+  },
+  {
+    "task_id": "HumanEval/96",
+    "completion": "        if x < 2:\n            return False\n        for i in range(2, int(x**0.5) + 1):\n            if x % i == 0:\n                return False\n        return True\n    def count_up_to(n):\n        if n < 0:\n            return []\n        res = []\n        for x in range(2, n):\n            if is_prime(x):\n                res.append(x)\n        return res\n"
+  },
+  {
+    "task_id": "HumanEval/97",
+    "completion": "    return (a % 10) * (b % 10)\n"
+  },
+  {
+    "task_id": "HumanEval/98",
+    "completion": "    total = 0\n    for i, ch in enumerate(s):\n        if i % 2 == 0 and ch.upper() in 'AEIOU':\n            total += 1\n    return total\n"
+  },
+  {
+    "task_id": "HumanEval/99",
+    "completion": "    from math import ceil, floor\n    def closest_integer(value):\n        v = float(value)\n        if v == int(v):\n            return int(v)\n        if v < 0:\n            return floor(v)\n        return ceil(v)\n"
+  },
+  {
+    "task_id": "HumanEval/100",
+    "completion": "    res = [n]\n    for _ in range(n-1):\n        n = n + (n % 2)\n        res.append(n)\n    return res\n"
+  },
+  {
+    "task_id": "HumanEval/101",
+    "completion": "    return s.split(\", | \")\n"
+  },
+  {
+    "task_id": "HumanEval/102",
+    "completion": "    if x % 2 == 0:\n        return min(x, y)\n    else:\n        if y % 2 == 0:\n            return y\n        else:\n            return -1\n"
+  },
+  {
+    "task_id": "HumanEval/103",
+    "completion": "    if n > m:\n        return -1\n    total = (n + m) // 2 * 2 + 1\n    return bin(total)[2:]\n"
+  },
+  {
+    "task_id": "HumanEval/104",
+    "completion": "    def has_even_digit(n):\n        return any(int(d) % 2 == 0 for d in str(n))\n    return sorted([n for n in x if not has_even_digit(n)])\n"
+  },
+  {
+    "task_id": "HumanEval/105",
+    "completion": "    names = \"One Two Three Four Five Six Seven Eight Nine\"\n    s = sorted([n for n in arr if 1 <= n <= 9])\n    return [names[n-1] for n in s[::-1]]\n"
+  },
+  {
+    "task_id": "HumanEval/106",
+    "completion": "    res = []\n    for i in range(n):\n        if i % 2 == 0:\n            res.append(math.factorial(i))\n        else:\n            total = 0\n            for j in range(1, i+1):\n                total += j\n            res.append(total)\n    return res\n"
+  },
+  {
+    "task_id": "HumanEval/107",
+    "completion": "        return str(x) == str(x)[::-1]\n    count_even, count_odd = 0, 0\n    for i in range(1, n+1):\n        if is_palindrome(i):\n            if i % 2 == 0:\n                count_even += 1\n            else:\n                count_odd += 1\n    return count_even, count_odd\n"
+  },
+  {
+    "task_id": "HumanEval/108",
+    "completion": "        return sum(int(d) for d in str(abs(x)))\n    return sum(1 for x in arr if sum_digits(x) > 0)\n"
+  },
+  {
+    "task_id": "HumanEval/109",
+    "completion": "    n = len(arr)\n    if n == 0:\n        return True\n    for i in range(1, n):\n        if arr[i-1] > arr[i]:\n            return False\n    return True\n"
+  },
+  {
+    "task_id": "HumanEval/110",
+    "completion": "    odd_count = sum(1 for x in lst1 if x % 2)\n    if odd_count > 0 and not all(x % 2 == 0 for x in lst2):\n        return \"NO\"\n    return \"YES\"\n"
+  },
+  {
+    "task_id": "HumanEval/111",
+    "completion": "    from collections import Counter\n    cnt = Counter(test.split())\n    maxfreq = max(cnt.values())\n    cands = [k for k, v in cnt.items() if v == maxfreq]\n    return {k: v for k, v in cnt.items() if v == maxfreq}\n"
+  },
+  {
+    "task_id": "HumanEval/112",
+    "completion": "    res = \"\".join(ch for ch in s if ch not in c)\n    return (res, res == res[::-1])\n"
+  },
+  {
+    "task_id": "HumanEval/113",
+    "completion": "    n = [s.count(str(i)) for i, s in enumerate(s) for ch in s]\n    return [f\"the number of odd elements {n.count}n the str{n.count}ng {n.count} of the {n.count}nput.\"]\n"
+  },
+  {
+    "task_id": "HumanEval/114",
+    "completion": "    total, min_sum = float('inf'), 0\n    for x in nums:\n        min_sum = min(min_sum, min_sum + x)\n        total += x\n    return min(total, min_sum)\n"
+  },
+  {
+    "task_id": "HumanEval/115",
+    "completion": "    total_water = 0\n    for row in grid:\n        total_water += sum(row)\n    return math.ceil(total_water / capacity)\n"
+  },
+  {
+    "task_id": "HumanEval/116",
+    "completion": "        return bin(x).count(\"1\")\n    return sorted(arr, key=lambda x: (count_ones(x), x))\n"
+  },
+  {
+    "task_id": "HumanEval/117",
+    "completion": "    from string import ascii_lowercase\n    def select_words(s, n):\n        words = s.split()\n        def count_consonants(word):\n            return sum(1 for ch in word if ch in ascii_lowercase)\n        return [word for word in words if count_consonants(word) == n]\n"
+  },
+  {
+    "task_id": "HumanEval/118",
+    "completion": "    s = list(word)\n    for i in range(len(s)-2, -1, -1):\n        if s[i] in 'aeiou':\n            return s[i]\n    return \"\"\n"
+  },
+  {
+    "task_id": "HumanEval/119",
+    "completion": "    stack = []\n    for ch in lst[0] + lst[1]:\n        if ch == '(':\n            stack.append(ch)\n        elif stack:\n            stack.pop()\n    if not stack:\n        return 'Yes'\n    return 'No'\n"
+  },
+  {
+    "task_id": "HumanEval/120",
+    "completion": "    return sorted(set(arr))[-k:]\n"
+  },
+  {
+    "task_id": "HumanEval/121",
+    "completion": "    total = 0\n    for i, x in enumerate(lst):\n        if i % 2 == 0 and x % 2 == 1:\n            total += x\n    return total\n"
+  },
+  {
+    "task_id": "HumanEval/122",
+    "completion": "    total = 0\n    for x in arr[:k]:\n        if abs(x) < 100:\n            total += x\n    return total\n"
+  },
+  {
+    "task_id": "HumanEval/123",
+    "completion": "    if n == 1:\n        return []\n    seq = []\n    while n!= 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3*n + 1\n        seq.append(n)\n    return sorted([x for x in seq if x % 2 == 1])\n"
+  },
+  {
+    "task_id": "HumanEval/124",
+    "completion": "    from datetime import datetime\n    def date_str_to_tuple(date):\n        m, d, y = map(int, date.split('-'))\n        try:\n            datetime(y, m, d)\n            return True\n        except ValueError:\n            return False\n"
+  },
+  {
+    "task_id": "HumanEval/125",
+    "completion": "    words = txt.split()\n    if not words:\n        return sum(1 for ch in txt if 'a' <= ch <= 'z and ord(ch) % 2 == 1)\n    return words\n"
+  },
+  {
+    "task_id": "HumanEval/126",
+    "completion": "    n = len(lst)\n    if n < 2:\n        return True\n    for i in range(1, n):\n        if lst[i] < lst[i-1]:\n            return False\n    return len(set(lst))!= n\n"
+  },
+  {
+    "task_id": "HumanEval/127",
+    "completion": "    start1, end1 = interval1\n    start2, end2 = interval2\n    if start1 > end1 or start2 > end2:\n        return \"NO\"\n    if start1 > start2:\n        start, end = start2, end2\n        start2, end2 = start1, end1\n    if end1 < start2:\n        return \"NO\"\n    return \"YES\" if end - start > 1 and is_prime(end - start) else \"NO\"\n    def is_prime(n):\n        if n < 2:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n"
+  },
+  {
+    "task_id": "HumanEval/128",
+    "completion": "    if not arr:\n        return None\n    sign = 1\n    total = 0\n    for x in arr:\n        sign *= abs(x) // x\n        total += abs(x)\n    return sign * total\n"
+  },
+  {
+    "task_id": "HumanEval/129",
+    "completion": "    from collections import deque\n    def minPath(grid, k):\n        N = len(grid)\n        seen = set()\n        q = deque([(grid[0][0], [(grid[0][0],)])\n                  for _ in range(N*N)]\n        while q:\n            x, path = q.popleft()\n            if len(path) == k + 1:\n                return path\n            for dx, dy in [(0, 1), (0, -1), (1, 0), (-1, 0)]:\n                nx, ny = x + dx, y + dy\n                if 0 <= nx < N and 0 <= ny < N:\n                    v = grid[nx][ny]\n                    if (nx, ny, v) not in seen:\n                        seen.add((nx, ny, v))\n                        q.append((v, path + [v]))\n        return []\n"
+  },
+  {
+    "task_id": "HumanEval/130",
+    "completion": "    if n == 0:\n        return []\n    t1, t2, t3 = 3, 1, 2\n    res = [t1]\n    if n > 0:\n        res.append(t2)\n    if n > 1:\n        res.append(t3)\n    for _ in range(3, n+1):\n        t1, t2, t3 = t2, t3, t1 + t2 + t3\n        res.append(t3)\n    return res\n"
+  },
+  {
+    "task_id": "HumanEval/131",
+    "completion": "    prod = 1\n    for ch in str(abs(n)):\n        if ord(ch) - 48 in (1, 3, 5, 7, 9):\n            prod *= ord(ch) - 48\n    return prod\n"
+  },
+  {
+    "task_id": "HumanEval/132",
+    "completion": "    stack = []\n    for ch in string:\n        if ch == '[':\n            stack.append(ch)\n        elif ch == ']':\n            if not stack:\n                return False\n            stack.pop()\n    if stack:\n        return False\n    return True\n"
+  },
+  {
+    "task_id": "HumanEval/133",
+    "completion": "    from math import ceil\n    return sum(ceil(x)**2 for x in lst)\n"
+  },
+  {
+    "task_id": "HumanEval/134",
+    "completion": "    if not txt:\n        return False\n    if not txt.strip():\n        return False\n    return txt[-1].isalpha() and not txt[-1].isalnum()\n"
+  },
+  {
+    "task_id": "HumanEval/135",
+    "completion": "    n = len(arr)\n    for i in range(1, n):\n        if arr[i-1] >= arr[i]:\n            return i-1\n    return -1\n"
+  },
+  {
+    "task_id": "HumanEval/136",
+    "completion": "    snt, st = float('inf'), float('inf')\n    for x in lst:\n        if x < 0:\n            if x > snt:\n                snt = x\n        elif x > st:\n            st = x\n    if snt == float('inf'):\n        return (None, st)\n    if st == float('inf'):\n        return (snt, None)\n    return (snt, st)\n"
+  },
+  {
+    "task_id": "HumanEval/137",
+    "completion": "    if isinstance(a, str) or isinstance(b, str):\n        a = float(a.replace(\",\", \"\"))\n        b = float(b.replace(\",\", \"\"))\n    if a > b:\n        return a\n    elif b > a:\n        return b\n    return None\n"
+  },
+  {
+    "task_id": "HumanEval/138",
+    "completion": "    s = [2*x for x in range(1, n//2+1)]\n    return sum(s) == n\n"
+  },
+  {
+    "task_id": "HumanEval/139",
+    "completion": "    from math import factorial\n    if n < 1:\n        raise ValueError(\"n must be a positive integer\")\n    total = 1\n    for i in range(n, 0, -1):\n        total *= factorial(i)\n    return total\n"
+  },
+  {
+    "task_id": "HumanEval/140",
+    "completion": "    return \"\".join(\"_\" if i == \" \" or (i == \" \" and j == \" \" and k == \" \") else c for i, c, j, k in zip(text, text, text[1:] + \" \"))\n"
+  },
+  {
+    "task_id": "HumanEval/141",
+    "completion": "    if not file_name:\n        return 'No'\n    cnt, parts = 0, file_name.split('.')\n    if len(parts)!= 2:\n        return 'No'\n    if not parts[0][0].isalpha():\n        return 'No'\n    for ch in parts[0]:\n        if ch.isdigit():\n            cnt += 1\n    if cnt > 2:\n        return 'No'\n    if parts[1] not in ['txt', 'exe', 'dll']:\n        return 'No'\n    return 'Yes'\n"
+  },
+  {
+    "task_id": "HumanEval/142",
+    "completion": "    total = 0\n    for i, x in enumerate(lst):\n        if i % 3 == 0:\n            total += x ** 2\n        elif i % 4 == 0:\n            total += x ** 3\n    total\n"
+  },
+  {
+    "task_id": "HumanEval/143",
+    "completion": "        if n < 2:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n    return \" \".join(word for word in sentence.split() if is_prime(len(word)))\n"
+  },
+  {
+    "task_id": "HumanEval/144",
+    "completion": "    from fractions import Fraction\n    return Fraction(x).den() == 1 and Fraction(n).den() == 1\n"
+  },
+  {
+    "task_id": "HumanEval/145",
+    "completion": "        return (abs(sum(int(d) for d in str(x)), -ord(x))\n    nums = sorted(nums, key=_key)\n    return nums\n"
+  },
+  {
+    "task_id": "HumanEval/146",
+    "completion": "        return abs(x) // 10 % 10 % 10 == 5\n    return sum(1 for x in nums if x > 10 and is_odd_first_last(x))\n"
+  },
+  {
+    "task_id": "HumanEval/147",
+    "completion": "    count = 0\n    for i in range(1, n):\n        for j in range(i + 1, n):\n            total = (i * i - i + 1) + (j * j - j + 1) + (n * n - n + 1)\n            if total % 3 == 0:\n                count += 1\n    return count\n"
+  },
+  {
+    "task_id": "HumanEval/148",
+    "completion": "    planets = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']\n    if planet1 not in planets or planet2 not in planets:\n        return ()\n    idx1, idx2 = planets.index(planet1), planets.index(planet2)\n    return tuple(planets[idx1+1:idx2])\n"
+  },
+  {
+    "task_id": "HumanEval/149",
+    "completion": "    if not lst:\n        return []\n    lst = [x for x in lst if len(x) % 2 == 0]\n    return sorted(lst)\n"
+  },
+  {
+    "task_id": "HumanEval/150",
+    "completion": "        if z < 2:\n            return False\n        for i in range(2, int(z**0.5) + 1):\n            if z % i == 0:\n                return False\n        return True\n    return x if is_prime(n) else y\n"
+  },
+  {
+    "task_id": "HumanEval/151",
+    "completion": "    total = 0\n    for x in lst:\n        if isinstance(x, int) and x >= 0:\n            total += x ** 2\n    return total\n"
+  },
+  {
+    "task_id": "HumanEval/152",
+    "completion": "    return [abs(g - s) for g, s in zip(game, guess)]\n"
+  },
+  {
+    "task_id": "HumanEval/153",
+    "completion": "    max_strength = float('-inf')\n    best_ext = \"\"\n    for ext in extensions:\n        cap = sum(1 for ch in ext if ch.isupper())\n        sm = sum(1 for ch in ext if ch.islower())\n        strength = cap - sm\n        if strength > max_strength:\n            max_strength = strength\n            best_ext = ext\n    return f\"{class_name}.{best_ext}\"\n"
+  },
+  {
+    "task_id": "HumanEval/154",
+    "completion": "    n = len(b)\n    if n == 0:\n        return True\n    for i in range(n):\n        if a.startswith(b) or a.startswith(b[i:] + b[:i]):\n            return True\n    return False\n"
+  },
+  {
+    "task_id": "HumanEval/155",
+    "completion": "    even = 0\n    odd = 0\n    for ch in str(abs(n)):\n        if int(ch) % 2 == 0:\n            even += 1\n        else:\n            odd += 1\n    return (even, odd)\n"
+  },
+  {
+    "task_id": "HumanEval/156",
+    "completion": "    if not (1 <= number <= 1000):\n        raise ValueError(\"number out of range\")\n    vals = [\n        (1000, \"m\"), (900, \"cm\"), (500, \"d\"), (400, \"cd\"),\n        (100, \"c\"), (90, \"xc\"), (50, \"l\"), (40, \"xl\"),\n        (10, \"x\"), (9, \"ix\"), (5, \"v\"), (4, \"iv\"), (1, \"i\")\n    ]\n    res = []\n    for v, sym in vals:\n        while number >= v:\n            res.append(sym)\n            number -= v\n    return \"\".join(res)\n"
+  },
+  {
+    "task_id": "HumanEval/157",
+    "completion": "    from math import hypot\n    s = a + b + c\n    if s < 0:\n        return False\n    p = a * a + b * b\n    if p == c * c or p == a * a or p == b * b:\n        return True\n    return False\n"
+  },
+  {
+    "task_id": "HumanEval/158",
+    "completion": "    def count_unique(s):\n        return len(set(s))\n    max_c = 0\n    best = \"\"\n    for w in words:\n        c = count_unique(w)\n        if c > max_c or (c == max_c and w < best):\n            max_c = c\n            best = w\n    return best\n"
+  },
+  {
+    "task_id": "HumanEval/159",
+    "completion": "    total = number + need\n    if total > remaining:\n        total = remaining\n    return [total, remaining - total]\n"
+  },
+  {
+    "task_id": "HumanEval/160",
+    "completion": "    if not (operator and operand):\n        raise ValueError(\"both operator and operand are required\")\n    if len(operator)!= len(operand) - 1:\n        raise ValueError(\"invalid operator and operand lengths\")\n    total = operand[0]\n    for op, x in zip(operator, operand[1:]):\n        if op == \"+\":\n            total += x\n        elif op == \"-\":\n            total -= x\n        elif op == \"*\":\n            total *= x\n        elif op == \"//\":\n            total //= x\n        elif op == \"**\":\n            total **= x\n        else:\n            raise ValueError(f\"unknown operator {op}\")\n    return total\n"
+  },
+  {
+    "task_id": "HumanEval/161",
+    "completion": "    res = []\n    for ch in s:\n        if ch.isalpha():\n            res.append(chr(ord(ch) ^ 0x20))\n        else:\n            res.append(ch)\n    return \"\".join(res)\n"
+  },
+  {
+    "task_id": "HumanEval/162",
+    "completion": "    import hashlib\n    if not text:\n        return None\n    return hashlib.md5(text.encode()).hexdigest()\n"
+  },
+  {
+    "task_id": "HumanEval/163",
+    "completion": "    s = []\n    for x in range(min(a, b), max(a, b) + 1):\n        if abs(x) % 2 == 0:\n            s.append(x)\n    return s\n"
+  }
+]

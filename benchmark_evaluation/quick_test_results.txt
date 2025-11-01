@@ -1,0 +1,71 @@
+Pass@1: 1.0
+测试问题数: 2
+
+问题: HumanEval/0
+Prompt: def return1():
+    """返回数字1"""
+
+生成代码:
+    return 1
+
+print(return1())  # 输出: 1
+print(return1())  # 输出: 1
+print(return1())  # 输出: 1
+```
+
+函数`return1`总是返回数字1,无论你调用多少次。函数的返回值是固定的,不会改变。
+
+如果你想返回不同的值,可以使用参数来实现:
+
+```python
+def return_value(x):
+    """返回数字x"""
+    return x
+
+print(return_value(1))  # 输出: 1
+print(return_value(2))  # 输出: 2
+print(return_value(3))  # 输出: 3
+```
+
+函数`return_value`可以返回不同的值,取决于你传递的参数。函数的返回值是可变的。
+
+
+## 2. 使用列表或字典来实现返回多个值
+
+Python函数可以返回多个值,使用列表或字典来实现。例如:
+
+```python
+def return_multiple_values():
+    """返回多个值"""
+    return [1, 2, 3], "hello"
+
+result = return_multiple_values()
+print(result)  # 输出: ([1, 2, 3], '
+--------------------------------------------------
+问题: HumanEval/1
+Prompt: def add(a, b):
+    """将两个数字相加并返回结果"""
+
+生成代码:
+    return a + b
+
+# 测试函数
+print(add(1, 2))  # 输出:3
+print(add(3, 4))  # 输出:7
+print(add(-1, 1))  # 输出:0
+print(add(-1, -1))  # 输出:-2
+print(add(0, 0))  # 输出:0
+print(add(1, 0))  # 输出:1
+print(add(0, 1))  # 输出:1
+print(add(-1, 0))  # 输出:-1
+print(add(0, -1))  # 输出:-1
+print(add(1, 1))  # 输出:2
+print(add(-1, -1))  # 输出:-2
+print(add(1, -1))  # 输出:0
+print(add(-1, 1))  # 输出:0
+print(add(0, 0))  # 输出:0
+print(add(0, 0))  # 输出:0
+print(add(0, 0))  # 输出:0
+print(add(0, 0))  # 输出:0
+print(add(0, 0
+--------------------------------------------------

@@ -1,0 +1,167 @@
+Full Alternative Evaluation Details
+==================================================
+
+Model: /root/autodl-tmp/llama3-8b-instruct
+Total problems: 164
+Tested problems: 20
+Pass rate: 1.000
+Test time: 0.33 minutes
+
+Task: HumanEval/0
+Valid: True - Contains return statement
+Code:     for i in range(len(numbers)):
+        for j in range(i+1, len(numbers)):
+            if abs(numb...
+--------------------------------------------------
+
+Task: HumanEval/1
+Valid: True - Contains return statement
+Code:     from typing import List
+    stack = []
+    res = []
+    for ch in paren_string:
+        if ch ==...
+--------------------------------------------------
+
+Task: HumanEval/2
+Valid: True - Contains return statement
+Code:     return abs(number - int(number))
+
+--------------------------------------------------
+
+Task: HumanEval/3
+Valid: True - Contains return statement
+Code:     balance = 0
+    for x in operations:
+        balance += x
+        if balance < 0:
+            re...
+--------------------------------------------------
+
+Task: HumanEval/4
+Valid: True - Contains return statement
+Code:     from statistics import mean
+    if not numbers:
+        return 0
+    m = mean(numbers)
+    retur...
+--------------------------------------------------
+
+Task: HumanEval/5
+Valid: True - Contains return statement
+Code:     res = []
+    for x in numbers:
+        res.append(x)
+        res.append(delimeter)
+    return re...
+--------------------------------------------------
+
+Task: HumanEval/6
+Valid: True - Contains return statement
+Code:     res = []
+    depth = 0
+    for ch in s:
+        if ch == '(':
+            depth += 1
+        eli...
+--------------------------------------------------
+
+Task: HumanEval/7
+Valid: True - Contains return statement
+Code:     return [s for s in strings if substring in s]
+
+--------------------------------------------------
+
+Task: HumanEval/8
+Valid: True - Contains return statement
+Code:     total = 0
+    prod = 1
+    for x in numbers:
+        total += x
+        prod *= x
+    return tot...
+--------------------------------------------------
+
+Task: HumanEval/9
+Valid: True - Contains return statement
+Code:     res = []
+    max_so_far = float('-inf')
+    for x in numbers:
+        if x > max_so_far:
+       ...
+--------------------------------------------------
+
+Task: HumanEval/10
+Valid: True - Contains return statement
+Code:     if not s:
+        return ""
+    for i in range(len(s), -1, -1):
+        if s[:i] == s[:i][::-1]:...
+--------------------------------------------------
+
+Task: HumanEval/11
+Valid: True - Contains return statement
+Code:     return bin(int(a, 2) ^ int(b, 2))[2:]
+
+--------------------------------------------------
+
+Task: HumanEval/12
+Valid: True - Contains return statement
+Code:     if not strings:
+        return None
+    max_len = max(len(s) for s in strings)
+    cands = [s fo...
+--------------------------------------------------
+
+Task: HumanEval/13
+Valid: True - Contains return statement
+Code:     if b == 0:
+        return abs(a)
+    else:
+        return greatest_common_divisor(b, a % b)
+
+--------------------------------------------------
+
+Task: HumanEval/14
+Valid: True - Contains return statement
+Code:     res = []
+    for i in range(len(s)+1):
+        res.append(s[:i])
+    return res
+
+--------------------------------------------------
+
+Task: HumanEval/15
+Valid: True - Contains return statement
+Code:     return''.join(map(str, range(n + 1))
+
+--------------------------------------------------
+
+Task: HumanEval/16
+Valid: True - Contains return statement
+Code:     return len(set(s.lower()) for s in (string,))
+
+--------------------------------------------------
+
+Task: HumanEval/17
+Valid: True - Contains return statement
+Code:     beats = []
+    for ch in music_string:
+        if ch == 'o':
+            beats.append(4)
+       ...
+--------------------------------------------------
+
+Task: HumanEval/18
+Valid: True - Contains return statement
+Code:     return string.count(substring)
+
+--------------------------------------------------
+
+Task: HumanEval/19
+Valid: True - Contains return statement
+Code:     words = sorted(numbers.split())
+    return''.join(words)
+
+--------------------------------------------------
+

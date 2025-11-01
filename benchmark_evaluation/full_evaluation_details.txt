@@ -1,0 +1,163 @@
+Full Alternative Evaluation Details
+==================================================
+
+Model: /root/autodl-tmp/llama3-8b-instruct
+Total problems: 164
+Tested problems: 20
+Pass rate: 1.000
+Test time: 3.49 minutes
+
+Task: HumanEval/0
+Valid: True - Contains return statement
+Code:     for i in range(len(numbers)):
+        for j in range(i + 1, len(numbers)):
+            if abs(nu...
+--------------------------------------------------
+
+Task: HumanEval/1
+Valid: True - Contains return statement
+Code:     result = []
+    temp = ''
+    for char in paren_string:
+        if char == '(':
+            temp...
+--------------------------------------------------
+
+Task: HumanEval/2
+Valid: True - Contains return statement
+Code:     integer_part = int(number)
+    decimal_part = number - integer_part
+    return decimal_part
+# en...
+--------------------------------------------------
+
+Task: HumanEval/3
+Valid: True - Contains return statement
+Code:     balance = 0
+    for operation in operations:
+        balance += operation
+        if balance < 0...
+--------------------------------------------------
+
+Task: HumanEval/4
+Valid: True - Contains return statement
+Code:     mean = sum(numbers) / len(numbers)
+    return sum(abs(num - mean) for num in numbers) / len(numb...
+--------------------------------------------------
+
+Task: HumanEval/5
+Valid: True - Contains return statement
+Code:     result = []
+    for i in range(len(numbers)):
+        result.append(numbers[i])
+        if i < l...
+--------------------------------------------------
+
+Task: HumanEval/6
+Valid: True - Contains return statement
+Code:     result = []
+    for group in paren_string.split():
+        level = 0
+        max_level = 0
+     ...
+--------------------------------------------------
+
+Task: HumanEval/7
+Valid: True - Contains return statement
+Code:     return [s for s in strings if substring in s]
+
+--------------------------------------------------
+
+Task: HumanEval/8
+Valid: True - Contains return statement
+Code:     if not numbers:
+        return 0, 1
+    total_sum = sum(numbers)
+    total_product = 1
+    for n...
+--------------------------------------------------
+
+Task: HumanEval/9
+Valid: True - Contains control flow or output
+Code:     result = [numbers[0]]
+    for i in range(1, len(numbers)):
+        result.append(max(result[-1],...
+--------------------------------------------------
+
+Task: HumanEval/10
+Valid: True - Contains control flow or output
+Code:     if is_palindrome(string):
+        return string
+
+    for i in range(len(string), -1, -1):
+      ...
+--------------------------------------------------
+
+Task: HumanEval/11
+Valid: True - Contains control flow or output
+Code:     result = ''
+    for i in range(max(len(a), len(b))):
+        bit_a = a[-1 - i] if i < len(a) els...
+--------------------------------------------------
+
+Task: HumanEval/12
+Valid: True - Contains control flow or output
+Code:     if not strings:
+        return None
+    return max(strings, key=len)
+    # or return max((s for ...
+--------------------------------------------------
+
+Task: HumanEval/13
+Valid: True - Contains return statement
+Code:     while b:
+        a, b = b, a % b
+    return abs(a)
+# test
+print(greatest_common_divisor(3, 5))  ...
+--------------------------------------------------
+
+Task: HumanEval/14
+Valid: True - Contains control flow or output
+Code:     return [string[:i] for i in range(1, len(string) + 1)]
+
+
+def all_suffixes(string: str) -> List[s...
+--------------------------------------------------
+
+Task: HumanEval/15
+Valid: True - Contains return statement
+Code:     return''.join(map(str, range(n + 1)))
+# test the function
+print(string_sequence(0))  # '0'
+print...
+--------------------------------------------------
+
+Task: HumanEval/16
+Valid: True - Contains return statement
+Code:     return len(set(string.lower()))
+# This function converts the string to lowercase and then uses t...
+--------------------------------------------------
+
+Task: HumanEval/17
+Valid: True - Contains return statement
+Code: usic_list = music_string.split()
+    beats = []
+    for note in music_list:
+        if note == 'o':
+...
+--------------------------------------------------
+
+Task: HumanEval/18
+Valid: True - Contains return statement
+Code:     count = 0
+    for i in range(len(string)):
+        if string[i:i+len(substring)] == substring:
+ ...
+--------------------------------------------------
+
+Task: HumanEval/19
+Valid: True - Contains return statement
+Code:   numbers_dict = {'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5,'six': 6,'seven': ...
+--------------------------------------------------
+

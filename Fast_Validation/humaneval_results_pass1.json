@@ -1,0 +1,9 @@
+{
+  "model": "/root/autodl-tmp/LLaMA-Factory/models/llama3-8B-gpt5-distilled-sft-code",
+  "pass_at_1": 0.3902439024390244,
+  "tested_problems": 164,
+  "total_time_minutes": 3.035734236240387,
+  "max_new_tokens": 256,
+  "timestamp": "2025-10-31 07:18:42",
+  "subset_evaluated": false
+}

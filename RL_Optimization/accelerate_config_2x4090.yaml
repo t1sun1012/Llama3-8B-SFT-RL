@@ -1,0 +1,30 @@
+# accelerate_config_2x4090.yaml
+compute_environment: LOCAL_MACHINE
+distributed_type: DEEPSPEED
+num_machines: 1
+num_processes: 2
+machine_rank: 0
+mixed_precision: bf16
+downcast_bf16: no
+use_cpu: false
+
+# Concrete DS dict here (no "auto" values).
+deepspeed_config:
+  train_batch_size: 2                  # world(2) * per_device(1) * grad_accum(1)
+  train_micro_batch_size_per_gpu: 1
+  gradient_accumulation_steps: 1
+  gradient_clipping: 1.0
+  zero_optimization:
+    stage: 3
+    overlap_comm: true
+    contiguous_gradients: true
+    reduce_bucket_size: 50000000
+    stage3_prefetch_bucket_size: 50000000
+    stage3_param_persistence_threshold: 1000000
+    round_robin_gradients: true
+  bf16:
+    enabled: true
+  fp16:
+    enabled: false
+  flops_profiler:
+    enabled: false

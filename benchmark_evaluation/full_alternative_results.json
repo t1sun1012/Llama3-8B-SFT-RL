@@ -1,0 +1,10 @@
+{
+  "model": "/root/autodl-tmp/llama3-8b-instruct",
+  "pass_rate": 1.0,
+  "valid_generations": 20,
+  "total_problems": 164,
+  "tested_problems": 20,
+  "total_time_minutes": 3.4945945898691813,
+  "evaluation_method": "alternative_structural_check",
+  "timestamp": "2025-10-14 18:01:08"
+}
